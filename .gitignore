@@ -1,0 +1,37 @@
+# Keil MDK 编译产物与用户级设置
+# *.uvoptx 存的是窗口布局、断点等个人设置，打开工程会自动生成
+mdk/Objects/
+mdk/Listings/
+mdk/*.log
+*.uvguix.*
+*.uvoptx
+*.bak
+*.dep
+*.crf
+*.o
+*.d
+*.axf
+*.hex
+*.bin
+*.map
+*.lnp
+*.sct
+*.iex
+*.lst
+*.htm
+
+# Python 脚本缓存
+__pycache__/
+*.pyc
+
+# 预览脚本输出
+mdk/preview/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 本地敏感配置（含 API KEY / 账号专属 Host，不要提交）
+# 仓库里只保留 lib/weather_cfg.example.h，使用前 cp 一份并填自己的值
+lib/weather_cfg.h
