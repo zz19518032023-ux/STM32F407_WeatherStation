@@ -212,3 +212,11 @@ UV4.exe -f mdk\stm32f407.uvprojx -j0 -o flash.log
 ## 致谢
 
 界面点阵字模由字模提取工具生成，天气数据来自[和风天气](https://www.qweather.com/)，ESP32 模组使用 Espressif 官方 [ESP-AT](https://github.com/espressif/esp-at) 固件。
+
+---
+
+## License
+
+[MIT](LICENSE) © 2026 zz19518032023-ux
+
+可自由使用、修改、分发与商用，保留版权声明即可。
