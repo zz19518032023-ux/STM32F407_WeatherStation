@@ -8,7 +8,11 @@
 只按"字符"定位，不动索引顺序，所以其他代码不用改。
 """
 from PIL import Image, ImageDraw, ImageFont
+import os
 import re
+
+# 仓库根目录（本脚本位于 <repo>/mdk/tools/）
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 SS = 4
 font = ImageFont.truetype(r"C:/Windows/Fonts/NotoSansSC-VF.ttf", 15 * SS)
@@ -16,8 +20,6 @@ font.set_variation_by_name("Bold")
 
 # 字符 -> 阈值
 TARGETS = {"雾": 130, "霾": 135, "雷": 128, "阴": 118}
-
-ROOT = r"C:/Users/Administrator/Desktop/STM32F4_Template"
 
 
 def render(ch, th):

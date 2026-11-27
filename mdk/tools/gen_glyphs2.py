@@ -9,7 +9,11 @@ PIL 在 32x32 画布居中渲染后取中间 16x16，再按阈值二值化。
 且落在 105~175 区间的那一档，兼顾清晰度与不粘连。
 """
 from PIL import Image, ImageDraw, ImageFont
+import os
 import re
+
+# 仓库根目录（本脚本位于 <repo>/mdk/tools/）
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 # (字符, 阈值)。阈值经逐字对比选定：
 #   80  = 与原有 39 字同档，2px 笔画；
@@ -72,6 +76,6 @@ for ch, fixed_th in NEW:
     blocks.append("    /* %s */\n    {\n        %s,\n        %s\n    }"
                   % (ch, ", ".join(vals[:8]), ", ".join(vals[8:])))
 
-open(r"C:/Users/Administrator/Desktop/STM32F4_Template/mdk/new_glyphs2.txt",
+open(os.path.join(ROOT, "mdk", "new_glyphs2.txt"),
      "w", encoding="utf-8").write(",\n".join(blocks))
 print("total new:", len(NEW))

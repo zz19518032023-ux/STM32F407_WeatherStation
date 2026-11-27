@@ -2,6 +2,10 @@
 """生成新增 12 个汉字点阵，风格与已有 27 字一致（Noto Sans SC Bold 15px）。
 复杂字（置）单独提高阈值，避免 16x16 下笔画粘连成实心块。"""
 from PIL import Image, ImageDraw, ImageFont
+import os
+
+# 仓库根目录（本脚本位于 <repo>/mdk/tools/）
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 # (字符, 阈值)
 NEW = [
@@ -43,5 +47,5 @@ for ch, th in NEW:
     blocks.append("    /* %s */\n    {\n        %s,\n        %s\n    }"
                   % (ch, ", ".join(vals[:8]), ", ".join(vals[8:])))
 
-open(r"C:/Users/Administrator/Desktop/STM32F4_Template/mdk/new_glyphs.txt", "w", encoding="utf-8").write(",\n".join(blocks))
+open(os.path.join(ROOT, "mdk", "new_glyphs.txt"), "w", encoding="utf-8").write(",\n".join(blocks))
 print("OK written")

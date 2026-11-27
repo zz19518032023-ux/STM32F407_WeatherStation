@@ -106,6 +106,8 @@ IWDG 64 分频 + 重装 1250，标称 2.5 秒（LSI 在 17~47kHz 之间飘，实
 
 点阵字库靠 `{ FONT_XX, ... }` 数组顺序对应汉字，索引错一位屏幕上就是另一个字（「连接中」显示成「连接钟」这种）。`mdk/tools/check_glyphs.py` 把数组按宏和字库顺序还原成汉字，再和源码注释比对，不一致返回非零。`preview_ui.py` 则用真实点阵按 C 坐标渲染 PNG，改版式时先看图再烧板子。
 
+`mdk/tools/` 下几个生成脚本（`gen_glyphs*.py`、`gen_bignum.py`、`fix_dense_glyphs.py`）需要 Python 3 + Pillow，并且会读 `C:/Windows/Fonts/` 下的 Noto Sans SC 与 Bahnschrift，所以只在 Windows 上能直接跑；路径都从脚本自身位置推导，clone 到任何目录都能用。
+
 ---
 
 ## 技术文档

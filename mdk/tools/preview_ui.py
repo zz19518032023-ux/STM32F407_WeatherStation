@@ -31,7 +31,8 @@ RED = (255, 82, 82)           # 0xFA8A
 CLOUD = (198, 198, 198)
 SUN = (255, 204, 0)
 
-ROOT = r"C:/Users/Administrator/Desktop/STM32F4_Template"
+# 仓库根目录（本脚本位于 <repo>/mdk/tools/）
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 # ---------------- 解析点阵 ----------------
 def load_ascii():

@@ -12,6 +12,9 @@
 from PIL import Image, ImageDraw, ImageFont
 import os
 
+# 仓库根目录（本脚本位于 <repo>/mdk/tools/）
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 W, H = 15, 28          # 单个数字的点阵尺寸
 SS = 8                 # 超采样倍数
 TARGET_H = 24          # 墨迹高度（留上下留白）
@@ -113,6 +116,6 @@ out = ("/* 自动生成，勿手改：mdk/tools/gen_bignum.py\n"
        "static const uint8_t s_bignum[10][%d] =\n{\n%s\n};\n"
        % (W, H, H * 2, ",\n".join(blocks)))
 
-open(r"C:/Users/Administrator/Desktop/STM32F4_Template/mdk/bignum_data.txt",
+open(os.path.join(ROOT, "mdk", "bignum_data.txt"),
      "w", encoding="utf-8").write(out)
 print("bytes/glyph = %d, total = %d" % (H * 2, H * 2 * 10))
